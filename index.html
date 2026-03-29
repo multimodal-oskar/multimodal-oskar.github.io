@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="description"
+    content="OSKAR is an omnimodal self-supervised foundation model that learns unified video, skeleton, and text representations through multimodal latent prediction."
+  >
+  <meta name="keywords" content="OSKAR, multimodal learning, self-supervised learning, action recognition, video understanding, NeurIPS 2025">
+  <meta property="og:title" content="OSKAR: Omnimodal Self-supervised Knowledge Abstraction and Representation">
+  <meta property="og:description" content="Multimodal latent prediction for unified video, skeleton, and text representation learning.">
+  <meta property="og:image" content="./static/images/teaser.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSKAR: Omnimodal Self-supervised Knowledge Abstraction and Representation</title>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero publication-hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="publication-grid">
+        <div class="hero-topbar">
+          <span class="conference-badge">NeurIPS 2025</span>
+        </div>
+
+        <div class="hero-copy hero-copy-centered">
+          <h1 class="title publication-title">
+            <span class="title-line">OSKAR: Omnimodal Self-supervised Knowledge</span>
+            <span class="title-line">Abstraction and Representation</span>
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Mohamed Abdelfattah<sup>*</sup></span>
+            <span class="author-block">Kaouther Messaoud<sup>*</sup></span>
+            <span class="author-block">Alexandre Alahi</span>
+          </div>
+
+          <div class="publication-affiliations">
+            <img
+              src="./static/images/epfl_logo.svg.png"
+              alt="EPFL logo"
+              class="affiliation-logo"
+            >
+          </div>
+          <div class="is-size-6 publication-authors publication-note">
+            <span class="author-block"><sup>*</sup>Equal contribution.</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a
+                href="https://openreview.net/pdf?id=LWuhOoHpo5"
+                class="external-link button is-medium is-rounded paper-button"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper PDF</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a
+                href="https://github.com/Moo-osama/oskar"
+                class="external-link button is-medium is-rounded code-button"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section teaser-section">
+  <div class="container is-max-desktop">
+    <div class="has-text-centered">
+      <p class="section-tag">High-level idea</p>
+    </div>
+    <div class="figure-card">
+      <img
+        src="./static/images/teaser.png"
+        alt="OSKAR teaser"
+        class="figure-image"
+      >
+    </div>
+    <div class="teaser-caption content has-text-centered">
+      <p>
+        OSKAR is a self-supervised multimodal foundation model that learns from video, skeleton,
+        and text through a <strong>fuse-then-predict latent objective</strong>. It preserves
+        modality-specific structure while building transferrable representations.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <p class="section-tag">Abstract</p>
+        <div class="content has-text-justified abstract-copy">
+          <p>
+            We present OSKAR, the <strong>first multimodal foundation model</strong> based on
+            bootstrapped latent feature prediction. Unlike generative or contrastive methods, it
+            avoids memorizing unnecessary details and does not require negative pairs, large memory
+            banks, or hand-crafted augmentations.
+          </p>
+          <p>
+            We propose a novel pretraining strategy: given masked tokens from multiple modalities,
+            predict a subset of missing tokens per modality, supervised by
+            <strong>momentum-updated uni-modal target encoders</strong>. This design efficiently
+            utilizes model capacity for high-level representations while retaining modality-specific
+            information.
+          </p>
+          <p>
+            Further, we propose a scalable design that decouples compute cost from the number of
+            modalities using a <strong>fixed representative token budget</strong> and a
+            parameter-efficient cross-attention predictor. We instantiate OSKAR on video,
+            skeleton, and text modalities, and show that its unified pretrained encoder
+            outperforms specialized models across action recognition, localization, video-text retrieval,
+            and video question answering.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section figure-section">
+  <div class="container is-max-desktop">
+    <div class="has-text-centered">
+      <p class="section-tag">Method</p>
+    </div>
+    <div class="figure-card">
+      <img
+        src="./static/images/main_figure.png"
+        alt="OSKAR main figure"
+        class="figure-image"
+      >
+    </div>
+    <div class="main-figure-description content has-text-justified">
+      <p>
+        OSKAR’s <strong>end-to-end training recipe</strong>. During pretraining, visible
+        tokens from multiple modalities are fused in a shared latent space, while
+        modality-specific predictors infer masked targets using momentum-updated uni-modal encoders
+        as supervision.
+      </p>
+      <p>
+        The same unified representation then transfers to a broad set of downstream
+        tasks, including action recognition, action localization, text-video retrieval, and
+        video question answering. This is the core promise of OSKAR: a single multimodal
+        pretraining objective with strong transfer across video, motion, and
+        language tasks.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="has-text-centered">
+      <p class="section-tag">OSKAR Features</p>
+    </div>
+    <div class="columns is-multiline feature-grid">
+      <div class="column is-4-desktop is-12-tablet">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fas fa-shapes"></i></span>
+          <h3 class="title is-5">Bootstrapped latent prediction</h3>
+          <p>
+            OSKAR learns in <strong>feature space</strong> rather than reconstructing pixels, allowing
+            model capacity to focus on semantic structure and transferable abstractions.
+          </p>
+        </article>
+      </div>
+      <div class="column is-4-desktop is-12-tablet">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fas fa-project-diagram"></i></span>
+          <h3 class="title is-5">Fuse-then-predict pretraining</h3>
+          <p>
+            The model fuses <strong>visible multimodal context</strong> and predicts
+            missing latent targets for each modality using momentum-updated uni-modal encoders.
+          </p>
+        </article>
+      </div>
+      <div class="column is-4-desktop is-12-tablet">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fas fa-compress-arrows-alt"></i></span>
+          <h3 class="title is-5">Scalable token budgeting</h3>
+          <p>
+            OSKAR decouples compute from the number of modalities with a
+            <strong>fixed representative token budget</strong> and an efficient cross-attention predictor.
+          </p>
+        </article>
+      </div>
+      <div class="column is-4-desktop is-12-tablet">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fas fa-stream"></i></span>
+          <h3 class="title is-5">Modality-specific supervision</h3>
+          <p>
+            <strong>Separate target encoders</strong> preserve uni-modal structure while still enabling
+            rich alignment and interaction across modalities.
+          </p>
+        </article>
+      </div>
+      <div class="column is-4-desktop is-12-tablet">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fas fa-running"></i></span>
+          <h3 class="title is-5">Strong downstream transfer</h3>
+          <p>
+            A <strong>single pretrained encoder</strong> transfers to action recognition,
+            action localization, text-video retrieval, and video question answering.
+          </p>
+        </article>
+      </div>
+      <div class="column is-4-desktop is-12-tablet">
+        <article class="feature-card">
+          <span class="feature-icon"><i class="fas fa-cubes"></i></span>
+          <h3 class="title is-5">Unified multimodal design</h3>
+          <p>
+            OSKAR provides <strong>one coherent framework</strong> for dense, sparse, and symbolic
+            modalities while remaining compatible with standard transformer pipelines.
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container is-max-desktop">
+    <div class="has-text-centered">
+      <p class="section-tag">Selected Results</p>
+      <h2 class="title is-3 section-title">Strong transfer across diverse downstream tasks</h2>
+    </div>
+    <div class="columns is-multiline feature-grid result-grid">
+      <div class="column is-3-desktop is-6-tablet">
+        <article class="result-card">
+          <p class="result-label">Action Recognition</p>
+          <p class="result-value">86.1%</p>
+          <p class="result-detail">K400 top-1 accuracy</p>
+        </article>
+      </div>
+      <div class="column is-3-desktop is-6-tablet">
+        <article class="result-card">
+          <p class="result-label">Skeleton Recognition</p>
+          <p class="result-value">91.1%</p>
+          <p class="result-detail">NTU120-XSub accuracy</p>
+        </article>
+      </div>
+      <div class="column is-3-desktop is-6-tablet">
+        <article class="result-card">
+          <p class="result-label">Action Localization</p>
+          <p class="result-value">37.9</p>
+          <p class="result-detail">AVA mAP</p>
+        </article>
+      </div>
+      <div class="column is-3-desktop is-6-tablet">
+        <article class="result-card">
+          <p class="result-label">Text-Video Retrieval</p>
+          <p class="result-value">50.4</p>
+          <p class="result-detail">MSRVTT R@1</p>
+        </article>
+      </div>
+      <div class="column is-12">
+        <article class="result-card result-card-wide">
+          <p class="result-label">Video Question Answering</p>
+          <p class="result-value">49.3%</p>
+          <p class="result-detail">
+            MSRVTT-QA accuracy, alongside strong performance in
+            low-sample, low-parameter, and low-label settings reported in the paper.
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="has-text-centered">
+          <p class="section-tag">Citation</p>
+          <h2 class="title is-3 section-title">BibTeX</h2>
+        </div>
+        <div class="content">
+          <p>If OSKAR is useful in your research, please cite:</p>
+          <div class="citation-shell">
+            <button
+              id="copy-citation-button"
+              class="button is-small is-rounded"
+              type="button"
+              aria-label="Copy citation"
+              title="Copy citation"
+            >
+              <span class="icon is-small">
+                <i class="far fa-copy"></i>
+              </span>
+            </button>
+            <pre><code id="citation-text">@inproceedings{
+abdelfattah2025oskar,
+title={{OSKAR}: Omnimodal Self-supervised Knowledge Abstraction and Representation},
+author={Mohamed O Abdelfattah and Kaouther Messaoud and Alexandre Alahi},
+booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems},
+year={2025},
+url={https://openreview.net/forum?id=LWuhOoHpo5}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p style="font-size: 0.9rem;">OSKAR project page for NeurIPS 2025.</p>
+  </div>
+</footer>
+
+</body>
+</html>
