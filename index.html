@@ -109,7 +109,7 @@
     <div class="teaser-caption content has-text-centered">
       <p>
         OSKAR is a self-supervised multimodal foundation model that learns from video, skeleton,
-        and text through a <strong>fuse-then-predict latent objective</strong>. It preserves
+        and text through a fuse-then-predict latent objective. It preserves
         modality-specific structure while building transferrable representations.
       </p>
     </div>
@@ -123,7 +123,7 @@
         <p class="section-tag">Abstract</p>
         <div class="content has-text-justified abstract-copy">
           <p>
-            We present OSKAR, the <strong>first multimodal foundation model</strong> based on
+            We present OSKAR, the first multimodal foundation model based on
             bootstrapped latent feature prediction. Unlike generative or contrastive methods, it
             avoids memorizing unnecessary details and does not require negative pairs, large memory
             banks, or hand-crafted augmentations.
@@ -131,13 +131,13 @@
           <p>
             We propose a novel pretraining strategy: given masked tokens from multiple modalities,
             predict a subset of missing tokens per modality, supervised by
-            <strong>momentum-updated uni-modal target encoders</strong>. This design efficiently
+            momentum-updated uni-modal target encoders. This design efficiently
             utilizes model capacity for high-level representations while retaining modality-specific
             information.
           </p>
           <p>
             Further, we propose a scalable design that decouples compute cost from the number of
-            modalities using a <strong>fixed representative token budget</strong> and a
+            modalities using a fixed representative token budget and a
             parameter-efficient cross-attention predictor. We instantiate OSKAR on video,
             skeleton, and text modalities, and show that its unified pretrained encoder
             outperforms specialized models across action recognition, localization, video-text retrieval,
@@ -163,7 +163,7 @@
     </div>
     <div class="main-figure-description content has-text-justified">
       <p>
-        OSKAR’s <strong>end-to-end training recipe</strong>. During pretraining, visible
+        OSKAR’s end-to-end training recipe. During pretraining, visible
         tokens from multiple modalities are fused in a shared latent space, while
         modality-specific predictors infer masked targets using momentum-updated uni-modal encoders
         as supervision.
@@ -190,7 +190,7 @@
           <span class="feature-icon"><i class="fas fa-shapes"></i></span>
           <h3 class="title is-5">Bootstrapped latent prediction</h3>
           <p>
-            OSKAR learns in <strong>feature space</strong> rather than reconstructing pixels, allowing
+            OSKAR learns in feature space rather than reconstructing pixels, allowing
             model capacity to focus on semantic structure and transferable abstractions.
           </p>
         </article>
@@ -200,7 +200,7 @@
           <span class="feature-icon"><i class="fas fa-project-diagram"></i></span>
           <h3 class="title is-5">Fuse-then-predict pretraining</h3>
           <p>
-            The model fuses <strong>visible multimodal context</strong> and predicts
+            The model fuses visible multimodal context and predicts
             missing latent targets for each modality using momentum-updated uni-modal encoders.
           </p>
         </article>
@@ -211,7 +211,7 @@
           <h3 class="title is-5">Scalable token budgeting</h3>
           <p>
             OSKAR decouples compute from the number of modalities with a
-            <strong>fixed representative token budget</strong> and an efficient cross-attention predictor.
+            fixed representative token budget and an efficient cross-attention predictor.
           </p>
         </article>
       </div>
@@ -220,7 +220,7 @@
           <span class="feature-icon"><i class="fas fa-stream"></i></span>
           <h3 class="title is-5">Modality-specific supervision</h3>
           <p>
-            <strong>Separate target encoders</strong> preserve uni-modal structure while still enabling
+            Separate target encoders preserve uni-modal structure while still enabling
             rich alignment and interaction across modalities.
           </p>
         </article>
@@ -230,7 +230,7 @@
           <span class="feature-icon"><i class="fas fa-running"></i></span>
           <h3 class="title is-5">Strong downstream transfer</h3>
           <p>
-            A <strong>single pretrained encoder</strong> transfers to action recognition,
+            A single pretrained encoder transfers to action recognition,
             action localization, text-video retrieval, and video question answering.
           </p>
         </article>
@@ -240,7 +240,7 @@
           <span class="feature-icon"><i class="fas fa-cubes"></i></span>
           <h3 class="title is-5">Unified multimodal design</h3>
           <p>
-            OSKAR provides <strong>one coherent framework</strong> for dense, sparse, and symbolic
+            OSKAR provides one coherent framework for dense, sparse, and symbolic
             modalities while remaining compatible with standard transformer pipelines.
           </p>
         </article>
